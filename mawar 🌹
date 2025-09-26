@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Tebak Angka - Mawar189</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fff0f5;
+      color: #333;
+      margin: 0;
+      padding: 50px;
+    }
+    h1 {
+      color: red;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Game Tebak Angka 🎮</h1>
+  <p>Saya punya angka 1 - 10, coba tebak!</p>
+
+  <input type="number" id="tebakan" min="1" max="10">
+  <button onclick="cekTebakan()">Tebak!</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    const angka = Math.floor(Math.random() * 10) + 1;
+
+    function cekTebakan() {
+      const tebakan = document.getElementById("tebakan").value;
+      const hasil = document.getElementById("hasil");
+      if (tebakan == angka) {
+        hasil.innerHTML = "🎉 Benar! Angkanya adalah " + angka;
+      } else {
+        hasil.innerHTML = "❌ Salah, coba lagi!";
+      }
+    }
+  </script>
+</body>
+</html>
